@@ -8,10 +8,10 @@ import {About} from '@/components/sections/About';
 import {Contact} from '@/components/sections/Contact';
 import {Footer} from '@/components/Footer';
 import {MarketingLab} from '@/components/MarketingLab';
+import {FloatingWhatsApp} from '@/components/FloatingWhatsApp';
 import {useEffect} from 'react';
 
 export default function Home() {
-  // Simple scroll reveal logic
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -38,6 +38,7 @@ export default function Home() {
       <About />
       <Contact />
       <MarketingLab />
+      <FloatingWhatsApp />
       <Footer />
     </main>
   );
