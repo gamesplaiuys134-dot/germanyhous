@@ -3,7 +3,7 @@
 
 import {useState} from 'react';
 import {useLanguage} from '@/context/LanguageContext';
-import {MapPin, Phone, MessageCircle, Facebook, Instagram, Send} from 'lucide-react';
+import {MapPin, Phone, MessageCircle, Facebook, Instagram, Send, Mail} from 'lucide-react';
 import {Input} from '@/components/ui/input';
 import {Textarea} from '@/components/ui/textarea';
 import {Button} from '@/components/ui/button';
@@ -159,12 +159,18 @@ export function Contact() {
                 <MapPin className="text-accent shrink-0" />
                 <p className="font-medium text-primary/80 leading-relaxed">{t('contact_address')}</p>
               </div>
+              
+              <a href="mailto:germanyhouse.akademy@gmail.com" className="flex items-center gap-4 p-6 bg-muted/30 rounded-3xl hover:bg-secondary/10 transition-colors">
+                <Mail className="text-accent shrink-0" />
+                <span className="font-bold text-primary break-all">germanyhouse.akademy@gmail.com</span>
+              </a>
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <a href="tel:05.36.50.30.04" className="flex items-center gap-4 p-6 bg-muted/30 rounded-3xl hover:bg-secondary/10 transition-colors">
+                <a href="tel:0536503004" className="flex items-center gap-4 p-6 bg-muted/30 rounded-3xl hover:bg-secondary/10 transition-colors">
                   <Phone className="text-secondary" />
                   <span className="font-bold text-primary">05.36.50.30.04</span>
                 </a>
-                <a href="tel:06.66.02.04.96" className="flex items-center gap-4 p-6 bg-muted/30 rounded-3xl hover:bg-secondary/10 transition-colors">
+                <a href="tel:0666020496" className="flex items-center gap-4 p-6 bg-muted/30 rounded-3xl hover:bg-secondary/10 transition-colors">
                   <Phone className="text-secondary" />
                   <span className="font-bold text-primary">06.66.02.04.96</span>
                 </a>
