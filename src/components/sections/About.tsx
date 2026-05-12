@@ -1,4 +1,3 @@
-
 'use client';
 
 import {useLanguage} from '@/context/LanguageContext';
@@ -38,14 +37,20 @@ export function About() {
           </div>
           <div className="flex-1 relative reveal-on-scroll">
             <div className="relative z-10 rounded-[2rem] overflow-hidden shadow-2xl rotate-3 hover:rotate-0 transition-transform duration-700">
-              <Image 
-                src={aboutImage?.imageUrl || ''} 
-                alt={aboutImage?.description || ''} 
-                width={800} 
-                height={600} 
-                data-ai-hint={aboutImage?.imageHint}
-                className="w-full h-auto"
-              />
+              {aboutImage?.imageUrl ? (
+                <Image 
+                  src={aboutImage.imageUrl} 
+                  alt={aboutImage.description || 'About Us'} 
+                  width={800} 
+                  height={600} 
+                  data-ai-hint={aboutImage.imageHint}
+                  className="w-full h-auto"
+                />
+              ) : (
+                <div className="w-full aspect-[4/3] bg-muted flex items-center justify-center rounded-[2rem]">
+                  <span className="text-primary/20 font-bold">GHA</span>
+                </div>
+              )}
             </div>
             {/* Decorative background blocks */}
             <div className="absolute -top-10 -right-10 w-40 h-40 bg-secondary/20 rounded-full blur-3xl" />

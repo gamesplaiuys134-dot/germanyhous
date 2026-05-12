@@ -1,3 +1,16 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-bg",
+      "description": "Premium European style academy interior",
+      "imageUrl": "https://picsum.photos/seed/akademy-hero/1920/1080",
+      "imageHint": "modern classroom"
+    },
+    {
+      "id": "about-visual",
+      "description": "Academic building and books",
+      "imageUrl": "https://picsum.photos/seed/akademy-about/800/600",
+      "imageHint": "library building"
+    }
+  ]
 }
