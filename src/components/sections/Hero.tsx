@@ -41,7 +41,7 @@ function Counter({end, label}: {end: number; label: string}) {
   }, [end]);
 
   return (
-    <div ref={elementRef} className="text-center p-4 md:p-6 bg-white/5 backdrop-blur-sm rounded-3xl border border-white/10">
+    <div ref={elementRef} className="text-center p-4 md:p-6 bg-white/5 backdrop-blur-sm rounded-3xl border border-white/10 transition-all hover:bg-white/10">
       <div className="text-3xl md:text-4xl font-bold text-secondary mb-1">
         {count}+
       </div>
@@ -65,7 +65,7 @@ export function Hero() {
     const interval = setInterval(() => {
       setActiveSubtitle((prev) => (prev + 1) % subtitles.length);
     }, 4000);
-    return () => clearInterval(interval);
+    return () => interval(interval);
   }, [subtitles.length]);
 
   return (
@@ -76,9 +76,9 @@ export function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           
           {/* Left Side: Content */}
-          <div className={`space-y-8 animate-in fade-in slide-in-from-left-10 duration-1000 ${dir === 'rtl' ? 'lg:text-right' : 'lg:text-left'} text-center`}>
+          <div className={`space-y-8 animate-in fade-in slide-in-from-left-20 duration-1000 ${dir === 'rtl' ? 'lg:text-right' : 'lg:text-left'} text-center`}>
             <div className="space-y-6">
-              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-headline font-bold text-white tracking-tighter leading-tight">
+              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-headline font-bold text-white tracking-tighter leading-tight drop-shadow-2xl">
                 Germany House <span className="text-secondary block">Akademy</span>
               </h1>
 
@@ -110,7 +110,7 @@ export function Hero() {
                 asChild
                 variant="outline"
                 size="lg" 
-                className="border-accent text-accent hover:bg-accent/10 px-8 py-6 rounded-full text-base md:text-lg font-bold backdrop-blur-sm cursor-pointer transition-all"
+                className="border-accent text-accent hover:bg-accent/10 px-8 py-6 rounded-full text-base md:text-lg font-bold backdrop-blur-sm cursor-pointer transition-all hover:scale-105"
               >
                 <Link href="/about">
                   {t('nav_about')}
@@ -118,7 +118,7 @@ export function Hero() {
               </Button>
             </div>
 
-            <div className="grid grid-cols-3 gap-4 pt-8">
+            <div className="grid grid-cols-3 gap-4 pt-8 animate-in fade-in slide-in-from-bottom-10 duration-1000 delay-500">
               <Counter end={8} label={t('nav_formations')} />
               <Counter end={500} label={t('stats_graduates')} />
               <Counter end={10} label={t('stats_experience')} />
@@ -126,8 +126,8 @@ export function Hero() {
           </div>
 
           {/* Right Side: Image with Animation */}
-          <div className="relative animate-in fade-in slide-in-from-right-10 duration-1000 delay-300">
-            <div className="relative z-10 rounded-[3rem] overflow-hidden shadow-2xl border-4 border-white/10 group">
+          <div className="relative animate-in fade-in zoom-in-95 slide-in-from-right-20 duration-1000 delay-300">
+            <div className="relative z-10 rounded-[3rem] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)] border-4 border-white/10 group">
               {heroImage?.imageUrl && (
                 <Image 
                   src={heroImage.imageUrl} 
@@ -138,12 +138,13 @@ export function Hero() {
                   className="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700"
                 />
               )}
-              <div className="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent pointer-events-none opacity-60" />
             </div>
             
             {/* Decorative Elements */}
-            <div className="absolute -top-10 -right-10 w-48 h-48 bg-secondary/20 rounded-full blur-3xl -z-10 animate-pulse" />
-            <div className="absolute -bottom-10 -left-10 w-48 h-48 bg-accent/20 rounded-full blur-3xl -z-10 animate-pulse delay-700" />
+            <div className="absolute -top-10 -right-10 w-48 h-48 bg-secondary/30 rounded-full blur-3xl -z-10 animate-pulse" />
+            <div className="absolute -bottom-10 -left-10 w-48 h-48 bg-accent/30 rounded-full blur-3xl -z-10 animate-pulse delay-700" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[110%] h-[110%] border border-white/5 rounded-[4rem] -rotate-6 -z-10" />
           </div>
 
         </div>
