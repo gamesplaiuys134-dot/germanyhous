@@ -8,24 +8,69 @@ import {Input} from '@/components/ui/input';
 import {Textarea} from '@/components/ui/textarea';
 import {Button} from '@/components/ui/button';
 import {useToast} from '@/hooks/use-toast';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+
+const MOROCCAN_CITIES = [
+  "Oujda", "Casablanca", "Rabat", "Fès", "Tanger", "Marrakech", "Agadir", "Meknès", "Kénitra", 
+  "Tétouan", "Safi", "Mohammédia", "Khouribga", "El Jadida", "Béni Mellal", "Nador", "Taza", 
+  "Settat", "Berrechid", "Khemisset", "Guelmim", "Inezgane", "Aït Melloul", "Taroudant", 
+  "Larache", "Ksar El Kebir", "Tiznit", "Azrou", "Midelt", "Errachidia", "Ouarzazate", 
+  "Laayoune", "Dakhla", "Berkane", "Taourirt", "Sidi Slimane", "Sidi Kacem", "Khenifra", 
+  "Tifelt", "Essaouira", "El Kelaâ des Sraghna", "Youssoufia", "Sefrou", "Ben Guerir", 
+  "Tan-Tan", "Ouazzane", "Guercif", "Fnideq", "Azemmour", "Smara", "Bejaâd", "Kasba Tadla", 
+  "Chefchaouen", "Martil", "Al Hoceima", "Tinghir", "Ifrane"
+].sort();
 
 export function Contact() {
-  const {t} = useLanguage();
+  const {t, language} = useLanguage();
   const {toast} = useToast();
   const [loading, setLoading] = useState(false);
+  const [formData, setFormData] = useState({
+    name: '',
+    phone: '',
+    city: '',
+    email: '',
+    message: ''
+  });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!formData.name || !formData.phone || !formData.city) {
+      toast({
+        title: language === 'ar' ? 'المرجو ملء الحقول الأساسية' : 'Veuillez remplir les champs obligatoires',
+        variant: "destructive",
+      });
+      return;
+    }
+
     setLoading(true);
-    // Simulate sending
+    
+    // Format message for WhatsApp
+    const whatsappMessage = `*Message de Contact - Germany House Akademy*\n\n` +
+      `*Nom:* ${formData.name}\n` +
+      `*Téléphone:* ${formData.phone}\n` +
+      `*Ville:* ${formData.city}\n` +
+      `*Email:* ${formData.email}\n` +
+      `*Message:* ${formData.message}`;
+
+    const url = `https://wa.me/212615150810?text=${encodeURIComponent(whatsappMessage)}`;
+    
+    // Simulate a small delay for better UX
     setTimeout(() => {
+      window.open(url, '_blank');
       setLoading(false);
       toast({
         title: t('contact_success'),
         variant: "default",
       });
-      (e.target as HTMLFormElement).reset();
-    }, 1500);
+      setFormData({ name: '', phone: '', city: '', email: '', message: '' });
+    }, 1000);
   };
 
   return (
@@ -43,13 +88,68 @@ export function Contact() {
               <h3 className="text-2xl font-bold text-primary">{t('contact_form_title')}</h3>
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <Input placeholder={t('form_name')} required className="rounded-xl border-muted" />
-                  <Input type="email" placeholder={t('contact_form_email')} required className="rounded-xl border-muted" />
+                  <div className="space-y-2">
+                    <Input 
+                      placeholder={t('form_name')} 
+                      required 
+                      className="rounded-xl border-muted"
+                      value={formData.name}
+                      onChange={(e) => setFormData({...formData, name: e.target.value})}
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Input 
+                      type="tel" 
+                      placeholder={t('form_phone')} 
+                      required 
+                      className="rounded-xl border-muted"
+                      value={formData.phone}
+                      onChange={(e) => setFormData({...formData, phone: e.target.value})}
+                    />
+                  </div>
                 </div>
-                <Input placeholder={t('contact_form_subject')} required className="rounded-xl border-muted" />
-                <Textarea placeholder={t('contact_form_message')} required className="rounded-xl border-muted min-h-[150px]" />
-                <Button disabled={loading} className="w-full bg-primary hover:bg-primary/90 text-white py-6 rounded-xl font-bold">
-                  {loading ? <span className="animate-pulse">...</span> : <><Send size={18} className="mr-2" /> {t('contact_form_send')}</>}
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Select 
+                      value={formData.city} 
+                      onValueChange={(val) => setFormData({...formData, city: val})}
+                    >
+                      <SelectTrigger className="rounded-xl border-muted bg-white">
+                        <SelectValue placeholder={t('form_city')} />
+                      </SelectTrigger>
+                      <SelectContent className="max-h-[300px]">
+                        {MOROCCAN_CITIES.map((city) => (
+                          <SelectItem key={city} value={city}>{city}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div className="space-y-2">
+                    <Input 
+                      type="email" 
+                      placeholder={t('contact_form_email')} 
+                      className="rounded-xl border-muted"
+                      value={formData.email}
+                      onChange={(e) => setFormData({...formData, email: e.target.value})}
+                    />
+                  </div>
+                </div>
+
+                <Textarea 
+                  placeholder={t('contact_form_message')} 
+                  required 
+                  className="rounded-xl border-muted min-h-[150px]"
+                  value={formData.message}
+                  onChange={(e) => setFormData({...formData, message: e.target.value})}
+                />
+                
+                <Button 
+                  type="submit"
+                  disabled={loading} 
+                  className="w-full bg-primary hover:bg-primary/90 text-white py-6 rounded-xl font-bold transition-all hover:scale-[1.01]"
+                >
+                  {loading ? <span className="animate-pulse">...</span> : <><Send size={18} className="mr-2" /> {t('form_submit')}</>}
                 </Button>
               </form>
             </div>
