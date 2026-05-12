@@ -65,7 +65,7 @@ export function Hero() {
   }, [subtitles.length]);
 
   return (
-    <section id="accueil" className="relative min-h-screen bg-primary flex flex-col items-center pt-40 pb-20 md:pt-56 overflow-hidden diagonal-pattern">
+    <section id="accueil" className="relative min-h-screen bg-primary flex flex-col items-center pt-48 pb-20 md:pt-64 overflow-hidden diagonal-pattern">
       <div className="absolute inset-0 bg-gradient-to-b from-primary/80 via-primary to-primary pointer-events-none" />
       
       <div className="relative z-10 container mx-auto px-6 text-center space-y-12 animate-fade-in-up">
@@ -92,7 +92,7 @@ export function Hero() {
           <Button 
             asChild
             size="lg" 
-            className="bg-accent hover:bg-accent/90 text-white px-10 py-7 md:px-12 md:py-8 rounded-full text-lg md:text-xl font-black shadow-[0_0_40px_rgba(229,48,46,0.4)] transition-all hover:scale-105 active:scale-95 cursor-pointer"
+            className="bg-accent hover:bg-accent/90 text-white px-10 py-7 md:px-12 md:py-8 rounded-full text-lg md:text-xl font-black shadow-[0_0_40px_rgba(229,48,46,0.4)] transition-all hover:scale-105 active:scale-95 cursor-pointer border-none"
           >
             <Link href="/formations">
               {t('hero_cta')}
@@ -102,7 +102,7 @@ export function Hero() {
             asChild
             variant="outline"
             size="lg" 
-            className="border-white/20 text-white hover:bg-white/10 px-10 py-7 md:px-12 md:py-8 rounded-full text-lg md:text-xl font-bold backdrop-blur-sm cursor-pointer"
+            className="border-accent text-accent hover:bg-accent/10 px-10 py-7 md:px-12 md:py-8 rounded-full text-lg md:text-xl font-bold backdrop-blur-sm cursor-pointer transition-all"
           >
             <Link href="/about">
               {t('nav_about')}
