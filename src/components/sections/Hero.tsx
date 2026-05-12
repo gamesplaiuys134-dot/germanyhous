@@ -6,6 +6,8 @@ import {useLanguage} from '@/context/LanguageContext';
 import {Button} from '@/components/ui/button';
 import {translations} from '@/app/translations';
 import Link from 'next/link';
+import Image from 'next/image';
+import {PlaceHolderImages} from '@/lib/placeholder-images';
 
 function Counter({end, label}: {end: number; label: string}) {
   const [count, setCount] = useState(0);
@@ -39,18 +41,20 @@ function Counter({end, label}: {end: number; label: string}) {
   }, [end]);
 
   return (
-    <div ref={elementRef} className="text-center p-6 bg-white/5 backdrop-blur-sm rounded-3xl border border-white/10">
-      <div className="text-4xl md:text-5xl font-bold text-secondary mb-1">
+    <div ref={elementRef} className="text-center p-4 md:p-6 bg-white/5 backdrop-blur-sm rounded-3xl border border-white/10">
+      <div className="text-3xl md:text-4xl font-bold text-secondary mb-1">
         {count}+
       </div>
-      <div className="text-white/60 text-xs font-bold uppercase tracking-widest">{label}</div>
+      <div className="text-white/60 text-[10px] md:text-xs font-bold uppercase tracking-widest">{label}</div>
     </div>
   );
 }
 
 export function Hero() {
-  const {t} = useLanguage();
+  const {t, dir} = useLanguage();
   const [activeSubtitle, setActiveSubtitle] = useState(0);
+  const heroImage = PlaceHolderImages.find(img => img.id === 'hero-main-visual');
+  
   const subtitles = [
     t('hero_subtitle'),
     translations['ar'].hero_subtitle,
@@ -65,57 +69,83 @@ export function Hero() {
   }, [subtitles.length]);
 
   return (
-    <section id="accueil" className="relative min-h-screen bg-primary flex flex-col items-center pt-48 pb-20 md:pt-64 overflow-hidden diagonal-pattern">
+    <section id="accueil" className="relative min-h-screen bg-primary flex flex-col items-center pt-32 pb-20 md:pt-40 lg:pt-48 overflow-hidden diagonal-pattern">
       <div className="absolute inset-0 bg-gradient-to-b from-primary/80 via-primary to-primary pointer-events-none" />
       
-      <div className="relative z-10 container mx-auto px-6 text-center space-y-12 animate-fade-in-up">
-        <div className="space-y-8">
-          <h1 className="text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-headline font-bold text-white tracking-tighter leading-[1] md:leading-[0.9]">
-            Germany House <span className="text-secondary block">Akademy</span>
-          </h1>
+      <div className="relative z-10 container mx-auto px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          
+          {/* Left Side: Content */}
+          <div className={`space-y-8 animate-in fade-in slide-in-from-left-10 duration-1000 ${dir === 'rtl' ? 'lg:text-right' : 'lg:text-left'} text-center`}>
+            <div className="space-y-6">
+              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-headline font-bold text-white tracking-tighter leading-tight">
+                Germany House <span className="text-secondary block">Akademy</span>
+              </h1>
 
-          <div className="h-16 flex items-center justify-center overflow-hidden">
-            {subtitles.map((sub, i) => (
-              <p
-                key={i}
-                className={`absolute transition-all duration-1000 text-lg sm:text-xl md:text-3xl text-white/70 italic font-medium px-4 ${
-                  activeSubtitle === i ? 'opacity-100 transform-none translate-y-0' : 'opacity-0 translate-y-8'
-                }`}
+              <div className={`h-12 flex items-center ${dir === 'rtl' ? 'lg:justify-start justify-center' : 'lg:justify-start justify-center'} overflow-hidden relative`}>
+                {subtitles.map((sub, i) => (
+                  <p
+                    key={i}
+                    className={`absolute transition-all duration-1000 text-base sm:text-lg md:text-xl text-white/70 italic font-medium ${
+                      activeSubtitle === i ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+                    }`}
+                  >
+                    {sub}
+                  </p>
+                ))}
+              </div>
+            </div>
+
+            <div className={`flex flex-col sm:flex-row items-center ${dir === 'rtl' ? 'lg:justify-start justify-center' : 'lg:justify-start justify-center'} gap-4 pt-4`}>
+              <Button 
+                asChild
+                size="lg" 
+                className="bg-accent hover:bg-accent/90 text-white px-8 py-6 rounded-full text-base md:text-lg font-black shadow-[0_0_40px_rgba(229,48,46,0.4)] transition-all hover:scale-105 active:scale-95 cursor-pointer border-none"
               >
-                {sub}
-              </p>
-            ))}
-          </div>
-        </div>
+                <Link href="/formations">
+                  {t('hero_cta')}
+                </Link>
+              </Button>
+              <Button 
+                asChild
+                variant="outline"
+                size="lg" 
+                className="border-accent text-accent hover:bg-accent/10 px-8 py-6 rounded-full text-base md:text-lg font-bold backdrop-blur-sm cursor-pointer transition-all"
+              >
+                <Link href="/about">
+                  {t('nav_about')}
+                </Link>
+              </Button>
+            </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Button 
-            asChild
-            size="lg" 
-            className="bg-accent hover:bg-accent/90 text-white px-10 py-7 md:px-12 md:py-8 rounded-full text-lg md:text-xl font-black shadow-[0_0_40px_rgba(229,48,46,0.4)] transition-all hover:scale-105 active:scale-95 cursor-pointer border-none"
-          >
-            <Link href="/formations">
-              {t('hero_cta')}
-            </Link>
-          </Button>
-          <Button 
-            asChild
-            variant="outline"
-            size="lg" 
-            className="border-accent text-accent hover:bg-accent/10 px-10 py-7 md:px-12 md:py-8 rounded-full text-lg md:text-xl font-bold backdrop-blur-sm cursor-pointer transition-all"
-          >
-            <Link href="/about">
-              {t('nav_about')}
-            </Link>
-          </Button>
-        </div>
-
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-8 max-w-4xl mx-auto pt-16">
-          <Counter end={8} label={t('nav_formations')} />
-          <Counter end={500} label={t('stats_graduates')} />
-          <div className="hidden md:block">
-            <Counter end={10} label={t('stats_experience')} />
+            <div className="grid grid-cols-3 gap-4 pt-8">
+              <Counter end={8} label={t('nav_formations')} />
+              <Counter end={500} label={t('stats_graduates')} />
+              <Counter end={10} label={t('stats_experience')} />
+            </div>
           </div>
+
+          {/* Right Side: Image with Animation */}
+          <div className="relative animate-in fade-in slide-in-from-right-10 duration-1000 delay-300">
+            <div className="relative z-10 rounded-[3rem] overflow-hidden shadow-2xl border-4 border-white/10 group">
+              {heroImage?.imageUrl && (
+                <Image 
+                  src={heroImage.imageUrl} 
+                  alt="Germany House Akademy Visual" 
+                  width={800} 
+                  height={800}
+                  priority
+                  className="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700"
+                />
+              )}
+              <div className="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent pointer-events-none" />
+            </div>
+            
+            {/* Decorative Elements */}
+            <div className="absolute -top-10 -right-10 w-48 h-48 bg-secondary/20 rounded-full blur-3xl -z-10 animate-pulse" />
+            <div className="absolute -bottom-10 -left-10 w-48 h-48 bg-accent/20 rounded-full blur-3xl -z-10 animate-pulse delay-700" />
+          </div>
+
         </div>
       </div>
     </section>

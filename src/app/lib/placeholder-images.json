@@ -12,6 +12,12 @@
       "description": "Academic building and books",
       "imageUrl": "https://picsum.photos/seed/akademy-about/800/600",
       "imageHint": "library building"
+    },
+    {
+      "id": "hero-main-visual",
+      "description": "Germany House Akademy Hero Visual",
+      "imageUrl": "https://i.postimg.cc/XNfBLxN8/Chat-GPT-Image-May-12-2026-07-25-41-PM.png",
+      "imageHint": "student learning"
     }
   ]
 }
