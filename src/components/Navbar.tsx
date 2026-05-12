@@ -1,4 +1,3 @@
-
 'use client';
 
 import {useState, useEffect} from 'react';
@@ -37,9 +36,7 @@ export function Navbar() {
     )}>
       <div className={cn(
         "w-full max-w-7xl mx-4 flex items-center justify-between px-6 py-3 rounded-2xl transition-all duration-500",
-        isScrolled 
-          ? "bg-primary/95 backdrop-blur-md shadow-2xl border border-white/10" 
-          : "bg-white/5 backdrop-blur-sm border border-white/10"
+        "bg-[#2b2728] border border-white/10 shadow-2xl" // Fixed background color as requested
       )}>
         <Link href="/" className="flex items-center gap-3 group cursor-pointer">
           <div className="w-12 h-12 bg-secondary rounded-xl flex items-center justify-center font-black text-primary text-xl group-hover:rotate-12 transition-transform shadow-lg shadow-secondary/20">GHA</div>
