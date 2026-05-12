@@ -1,3 +1,4 @@
+
 'use client';
 
 import {useState, useEffect} from 'react';
@@ -36,14 +37,13 @@ export function Navbar() {
     )}>
       <div className={cn(
         "w-full max-w-7xl mx-4 flex items-center justify-between px-6 py-3 rounded-2xl transition-all duration-500",
-        "bg-[#2b2728] border border-white/10 shadow-2xl" // Fixed background color as requested
+        "bg-[#2b2728] border border-white/10 shadow-2xl"
       )}>
         <Link href="/" className="flex items-center gap-3 group cursor-pointer">
           <div className="w-12 h-12 bg-secondary rounded-xl flex items-center justify-center font-black text-primary text-xl group-hover:rotate-12 transition-transform shadow-lg shadow-secondary/20">GHA</div>
           <span className="hidden lg:inline font-headline font-bold text-white text-xl tracking-tight">Germany House Akademy</span>
         </Link>
 
-        {/* Desktop Links */}
         <div className={cn("hidden md:flex items-center gap-8", dir === 'rtl' ? 'flex-row-reverse' : 'flex-row')}>
           {navLinks.map(link => (
             <Link 
@@ -64,7 +64,6 @@ export function Navbar() {
           </a>
         </div>
 
-        {/* Mobile Toggle */}
         <div className="md:hidden flex items-center gap-4">
           <LanguageSwitcher />
           <button 
@@ -76,7 +75,6 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Menu Overlay */}
       <div className={cn(
         "fixed inset-0 bg-primary z-[110] flex flex-col items-center justify-center gap-8 transition-all duration-500 md:hidden",
         mobileMenuOpen ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-full pointer-events-none"
