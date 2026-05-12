@@ -2,6 +2,7 @@
 'use client';
 
 import {useLanguage} from '@/context/LanguageContext';
+import Link from 'next/link';
 
 export function Footer() {
   const {t} = useLanguage();
@@ -23,10 +24,10 @@ export function Footer() {
           <div className="space-y-6">
             <h4 className="text-secondary font-bold uppercase tracking-widest text-sm">Navigation</h4>
             <ul className="space-y-4">
-              <li><a href="#accueil" className="text-white/60 hover:text-white transition-colors">{t('nav_home')}</a></li>
-              <li><a href="#formations" className="text-white/60 hover:text-white transition-colors">{t('nav_formations')}</a></li>
-              <li><a href="#about" className="text-white/60 hover:text-white transition-colors">{t('nav_about')}</a></li>
-              <li><a href="#contact" className="text-white/60 hover:text-white transition-colors">{t('nav_contact')}</a></li>
+              <li><Link href="/" className="text-white/60 hover:text-white transition-colors">{t('nav_home')}</Link></li>
+              <li><Link href="/formations" className="text-white/60 hover:text-white transition-colors">{t('nav_formations')}</Link></li>
+              <li><Link href="/about" className="text-white/60 hover:text-white transition-colors">{t('nav_about')}</Link></li>
+              <li><Link href="/contact" className="text-white/60 hover:text-white transition-colors">{t('nav_contact')}</Link></li>
             </ul>
           </div>
 

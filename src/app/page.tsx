@@ -3,13 +3,11 @@
 
 import {Navbar} from '@/components/Navbar';
 import {Hero} from '@/components/sections/Hero';
-import {Formations} from '@/components/sections/Formations';
 import {About} from '@/components/sections/About';
-import {Contact} from '@/components/sections/Contact';
 import {Footer} from '@/components/Footer';
-import {MarketingLab} from '@/components/MarketingLab';
 import {FloatingWhatsApp} from '@/components/FloatingWhatsApp';
 import {useEffect} from 'react';
+import {Toaster} from '@/components/ui/toaster';
 
 export default function Home() {
   useEffect(() => {
@@ -34,12 +32,12 @@ export default function Home() {
     <main className="min-h-screen bg-white">
       <Navbar />
       <Hero />
-      <Formations />
-      <About />
-      <Contact />
-      <MarketingLab />
+      <div className="py-20">
+        <About />
+      </div>
       <FloatingWhatsApp />
       <Footer />
+      <Toaster />
     </main>
   );
 }

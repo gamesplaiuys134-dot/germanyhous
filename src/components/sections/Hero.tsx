@@ -6,6 +6,7 @@ import {useLanguage} from '@/context/LanguageContext';
 import {Button} from '@/components/ui/button';
 import {ChevronDown} from 'lucide-react';
 import {translations} from '@/app/translations';
+import Link from 'next/link';
 
 function Counter({end, label}: {end: number; label: string}) {
   const [count, setCount] = useState(0);
@@ -49,7 +50,7 @@ function Counter({end, label}: {end: number; label: string}) {
 }
 
 export function Hero() {
-  const {t, dir} = useLanguage();
+  const {t} = useLanguage();
   const [activeSubtitle, setActiveSubtitle] = useState(0);
   const subtitles = [
     t('hero_subtitle'),
@@ -69,10 +70,6 @@ export function Hero() {
       <div className="absolute inset-0 bg-gradient-to-b from-primary/80 via-primary to-primary pointer-events-none" />
       
       <div className="relative z-10 container mx-auto px-6 text-center space-y-12 animate-fade-in-up">
-        <div className="inline-flex items-center gap-2 bg-secondary/20 backdrop-blur-md border border-secondary/30 px-6 py-2 rounded-full text-secondary text-sm font-black tracking-wide shadow-2xl">
-          {t('hero_badge')}
-        </div>
-        
         <div className="space-y-6">
           <h1 className="text-6xl md:text-9xl font-headline font-bold text-white tracking-tighter leading-[0.9]">
             Germany House <span className="text-secondary block">Akademy</span>
@@ -94,19 +91,23 @@ export function Hero() {
 
         <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
           <Button 
+            asChild
             size="lg" 
-            className="bg-accent hover:bg-accent/90 text-white px-12 py-8 rounded-full text-xl font-black shadow-[0_0_40px_rgba(229,48,46,0.4)] transition-all hover:scale-105 active:scale-95"
-            onClick={() => document.getElementById('formations')?.scrollIntoView({behavior: 'smooth'})}
+            className="bg-accent hover:bg-accent/90 text-white px-12 py-8 rounded-full text-xl font-black shadow-[0_0_40px_rgba(229,48,46,0.4)] transition-all hover:scale-105 active:scale-95 cursor-pointer"
           >
-            {t('hero_cta')}
+            <Link href="/formations">
+              {t('hero_cta')}
+            </Link>
           </Button>
           <Button 
+            asChild
             variant="outline"
             size="lg" 
-            className="border-white/20 text-white hover:bg-white/10 px-12 py-8 rounded-full text-xl font-bold backdrop-blur-sm"
-            onClick={() => document.getElementById('about')?.scrollIntoView({behavior: 'smooth'})}
+            className="border-white/20 text-white hover:bg-white/10 px-12 py-8 rounded-full text-xl font-bold backdrop-blur-sm cursor-pointer"
           >
-            {t('nav_about')}
+            <Link href="/about">
+              {t('nav_about')}
+            </Link>
           </Button>
         </div>
 
@@ -117,10 +118,6 @@ export function Hero() {
             <Counter end={10} label={t('stats_experience')} />
           </div>
         </div>
-      </div>
-
-      <div className="absolute bottom-10 animate-bounce text-white/30 cursor-pointer hidden md:block" onClick={() => document.getElementById('formations')?.scrollIntoView({behavior: 'smooth'})}>
-        <ChevronDown size={40} />
       </div>
     </section>
   );

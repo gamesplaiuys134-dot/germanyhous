@@ -6,9 +6,12 @@ import {useLanguage} from '@/context/LanguageContext';
 import {LanguageSwitcher} from './LanguageSwitcher';
 import {Menu, X, Phone} from 'lucide-react';
 import {cn} from '@/lib/utils';
+import Link from 'next/link';
+import {usePathname} from 'next/navigation';
 
 export function Navbar() {
   const {t, dir} = useLanguage();
+  const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -21,10 +24,10 @@ export function Navbar() {
   }, []);
 
   const navLinks = [
-    {href: '#accueil', label: t('nav_home')},
-    {href: '#formations', label: t('nav_formations')},
-    {href: '#about', label: t('nav_about')},
-    {href: '#contact', label: t('nav_contact')},
+    {href: '/', label: t('nav_home')},
+    {href: '/formations', label: t('nav_formations')},
+    {href: '/about', label: t('nav_about')},
+    {href: '/contact', label: t('nav_contact')},
   ];
 
   return (
@@ -38,21 +41,24 @@ export function Navbar() {
           ? "bg-primary/95 backdrop-blur-md shadow-2xl border border-white/10" 
           : "bg-white/5 backdrop-blur-sm border border-white/10"
       )}>
-        <div className="flex items-center gap-3 group cursor-pointer" onClick={() => window.scrollTo({top: 0, behavior: 'smooth'})}>
+        <Link href="/" className="flex items-center gap-3 group cursor-pointer">
           <div className="w-12 h-12 bg-secondary rounded-xl flex items-center justify-center font-black text-primary text-xl group-hover:rotate-12 transition-transform shadow-lg shadow-secondary/20">GHA</div>
           <span className="hidden lg:inline font-headline font-bold text-white text-xl tracking-tight">Germany House Akademy</span>
-        </div>
+        </Link>
 
         {/* Desktop Links */}
         <div className={cn("hidden md:flex items-center gap-8", dir === 'rtl' ? 'flex-row-reverse' : 'flex-row')}>
           {navLinks.map(link => (
-            <a 
+            <Link 
               key={link.href} 
               href={link.href} 
-              className="text-sm font-bold text-white/80 hover:text-secondary transition-colors uppercase tracking-widest"
+              className={cn(
+                "text-sm font-bold transition-colors uppercase tracking-widest",
+                pathname === link.href ? "text-secondary" : "text-white/80 hover:text-secondary"
+              )}
             >
               {link.label}
-            </a>
+            </Link>
           ))}
           <div className="h-6 w-px bg-white/10 mx-2" />
           <LanguageSwitcher />
@@ -85,14 +91,17 @@ export function Navbar() {
           <X size={32} />
         </button>
         {navLinks.map(link => (
-          <a 
+          <Link 
             key={link.href} 
             href={link.href} 
             onClick={() => setMobileMenuOpen(false)}
-            className="text-3xl font-headline font-bold text-white hover:text-secondary transition-colors"
+            className={cn(
+              "text-3xl font-headline font-bold transition-colors",
+              pathname === link.href ? "text-secondary" : "text-white hover:text-secondary"
+            )}
           >
             {link.label}
-          </a>
+          </Link>
         ))}
         <div className="mt-12 flex flex-col items-center gap-4">
           <a href="tel:0536503004" className="flex items-center gap-4 text-white text-xl font-bold">
