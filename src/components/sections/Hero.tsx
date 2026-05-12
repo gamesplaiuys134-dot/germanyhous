@@ -4,7 +4,6 @@
 import {useEffect, useState, useRef} from 'react';
 import {useLanguage} from '@/context/LanguageContext';
 import {Button} from '@/components/ui/button';
-import {ChevronDown} from 'lucide-react';
 import {translations} from '@/app/translations';
 import Link from 'next/link';
 
@@ -66,20 +65,20 @@ export function Hero() {
   }, [subtitles.length]);
 
   return (
-    <section id="accueil" className="relative min-h-screen bg-primary flex flex-col items-center justify-center overflow-hidden diagonal-pattern">
+    <section id="accueil" className="relative min-h-screen bg-primary flex flex-col items-center pt-40 pb-20 md:pt-56 overflow-hidden diagonal-pattern">
       <div className="absolute inset-0 bg-gradient-to-b from-primary/80 via-primary to-primary pointer-events-none" />
       
       <div className="relative z-10 container mx-auto px-6 text-center space-y-12 animate-fade-in-up">
-        <div className="space-y-6">
-          <h1 className="text-6xl md:text-9xl font-headline font-bold text-white tracking-tighter leading-[0.9]">
+        <div className="space-y-8">
+          <h1 className="text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-headline font-bold text-white tracking-tighter leading-[1] md:leading-[0.9]">
             Germany House <span className="text-secondary block">Akademy</span>
           </h1>
 
-          <div className="h-12 flex items-center justify-center overflow-hidden">
+          <div className="h-16 flex items-center justify-center overflow-hidden">
             {subtitles.map((sub, i) => (
               <p
                 key={i}
-                className={`absolute transition-all duration-1000 text-xl md:text-3xl text-white/70 italic font-medium ${
+                className={`absolute transition-all duration-1000 text-lg sm:text-xl md:text-3xl text-white/70 italic font-medium px-4 ${
                   activeSubtitle === i ? 'opacity-100 transform-none translate-y-0' : 'opacity-0 translate-y-8'
                 }`}
               >
@@ -89,11 +88,11 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
           <Button 
             asChild
             size="lg" 
-            className="bg-accent hover:bg-accent/90 text-white px-12 py-8 rounded-full text-xl font-black shadow-[0_0_40px_rgba(229,48,46,0.4)] transition-all hover:scale-105 active:scale-95 cursor-pointer"
+            className="bg-accent hover:bg-accent/90 text-white px-10 py-7 md:px-12 md:py-8 rounded-full text-lg md:text-xl font-black shadow-[0_0_40px_rgba(229,48,46,0.4)] transition-all hover:scale-105 active:scale-95 cursor-pointer"
           >
             <Link href="/formations">
               {t('hero_cta')}
@@ -103,7 +102,7 @@ export function Hero() {
             asChild
             variant="outline"
             size="lg" 
-            className="border-white/20 text-white hover:bg-white/10 px-12 py-8 rounded-full text-xl font-bold backdrop-blur-sm cursor-pointer"
+            className="border-white/20 text-white hover:bg-white/10 px-10 py-7 md:px-12 md:py-8 rounded-full text-lg md:text-xl font-bold backdrop-blur-sm cursor-pointer"
           >
             <Link href="/about">
               {t('nav_about')}
